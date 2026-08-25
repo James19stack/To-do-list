@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Ledger — To-Do List</title>
+
+<!-- Google Fonts: Fraunces (display serif), IBM Plex Mono (labels/data), Inter (UI body text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="Css/style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <p class="eyebrow">Vol. I — Personal Edition</p>
+      <!-- Theme toggle button; icon + logic handled in script.js -->
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-icon">☾</span>
+      </button>
+    </div>
+    <h1>The Daily Ledger</h1>
+    <p class="subhead">A running account of what still needs doing.</p>
+  </header>
+
+  <main class="ledger-sheet">
+
+    <!-- Add-task form: Enter key submits it natively, no extra JS needed for that part -->
+    <form id="taskForm" class="entry-row" autocomplete="off">
+      <input
+        type="text"
+        id="taskInput"
+        class="entry-input"
+        placeholder="Write a new entry…"
+        maxlength="120"
+        aria-label="New task"
+      >
+      <button type="submit" class="btn btn-ink">Add Entry</button>
+    </form>
+    <!-- Live character count, updated on every keystroke by script.js -->
+    <p id="charCounter" class="char-counter">0 / 120</p>
+
+    <!-- Filter tabs (All / Active / Completed) + live search box -->
+    <nav class="filters" role="tablist" aria-label="Filter tasks">
+      <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+      <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      <input type="search" id="searchInput" class="search-input" placeholder="Search entries…" aria-label="Search tasks">
+    </nav>
+
+    <!-- Task rows are generated entirely in JS — this <ul> starts empty -->
+    <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+    <!-- Shown/hidden by script.js depending on whether the list (or the current filter/search) is empty -->
+    <p id="emptyState" class="empty-state" hidden>
+      The page is blank. Add your first entry above.
+    </p>
+
+    <!-- Remaining-task counter + bulk "clear completed" action -->
+    <footer class="ledger-footer">
+      <p id="taskCounter" class="task-counter">0 tasks remaining</p>
+      <button id="clearCompleted" class="btn btn-ghost">Clear Completed</button>
+    </footer>
+
+  </main>
+
+  <!-- Quick usage reminder for keyboard shortcuts -->
+  <p class="hint">Tip: press <kbd>Enter</kbd> to add · <kbd>Esc</kbd> to cancel an edit · click an entry's text to edit it</p>
+
+</div>
+
+<script src="Js/script.js"></script>
+</body>
+</html>
